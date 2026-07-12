@@ -1,0 +1,38 @@
+name: smsml_ihya_abdillah
+
+conda_env: conda.yaml
+
+entry_points:
+  # Entry point 1: Data Preprocessing
+  preprocess:
+    parameters:
+      data_path:
+        type: string
+        default: ""
+    command: "python Membangun_model/churn_preprocessing.py --data-path {data_path}"
+
+  # Entry point 2: Baseline Model Training
+  train:
+    parameters:
+      remote:
+        type: string
+        default: "false"
+    command: >
+      python Membangun_model/modelling.py
+      $(if [ '{remote}' = 'true' ]; then echo '--remote'; fi)
+
+  # Entry point 3: Hyperparameter Tuning
+  tune:
+    parameters:
+      remote:
+        type: string
+        default: "false"
+    command: >
+      python Membangun_model/modelling_tuning.py
+      $(if [ '{remote}' = 'true' ]; then echo '--remote'; fi)
+
+  # Default: Full pipeline (preprocess → train)
+  main:
+    command: |
+      python Membangun_model/churn_preprocessing.py
+      python Membangun_model/modelling.py

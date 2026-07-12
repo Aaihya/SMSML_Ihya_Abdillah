@@ -1,0 +1,73 @@
+# Prometheus Configuration — SMSML_Ihya_Abdillah
+# Proyek: Membangun Sistem Machine Learning (Dicoding)
+#
+# This configuration scrapes metrics from the FastAPI ML serving application
+# and monitors system-level and application-level metrics.
+#
+# Metrics Target (10+ custom metrics):
+#   1.  inference_latency_seconds         — Request latency histogram
+#   2.  prediction_request_total          — Total prediction count
+#   3.  http_error_total                  — HTTP errors by status code
+#   4.  cpu_usage_percent                 — System CPU usage
+#   5.  memory_usage_percent              — System memory usage
+#   6.  data_drift_score                  — Feature distribution shift
+#   7.  prediction_probability_distribution — Predicted probability histogram
+#   8.  model_confidence_score            — Average prediction confidence
+#   9.  feature_missing_rate              — Missing feature percentage
+#  10.  active_requests                   — Concurrent in-flight requests
+#  11.  prediction_class_total            — Predictions per class
+#  12.  model_load_time_seconds           — Model loading duration
+
+global:
+  scrape_interval: 15s        # Default scrape interval
+  evaluation_interval: 15s    # Rule evaluation interval
+  scrape_timeout: 10s         # Timeout for each scrape
+
+  external_labels:
+    project: "SMSML_Ihya_Abdillah"
+    environment: "local"
+
+# ─── Alert Manager Configuration ─────────────────────────────────────
+# Uncomment below if you have an Alertmanager instance running
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+#           - "localhost:9093"
+
+# ─── Rule Files ──────────────────────────────────────────────────────
+# Uncomment below if you have alert/recording rule files
+# rule_files:
+#   - "alert_rules.yml"
+#   - "recording_rules.yml"
+
+# ─── Scrape Configurations ──────────────────────────────────────────
+scrape_configs:
+
+  # Job 1: FastAPI ML Application Metrics
+  - job_name: "churn_prediction_app"
+    scrape_interval: 10s
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["localhost:8000"]
+        labels:
+          app: "churn-prediction"
+          service: "ml-inference"
+          owner: "Ihya_Abdillah"
+
+  # Job 2: Prometheus Self-Monitoring
+  - job_name: "prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          service: "prometheus"
+
+  # Job 3: Node Exporter (System Metrics) — Optional
+  # Install node_exporter for detailed system metrics
+  # - job_name: "node_exporter"
+  #   scrape_interval: 15s
+  #   static_configs:
+  #     - targets: ["localhost:9100"]
+  #       labels:
+  #         service: "node-exporter"

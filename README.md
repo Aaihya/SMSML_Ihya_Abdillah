@@ -17,4 +17,4 @@ Python, pandas, scikit-learn, MLflow, DagsHub, GitHub Actions, Prometheus, Grafa
 
 ## Author
 
-Muhammad Ihya Abdillah · [LinkedIn](https://www.linkedin.com/in/muhammad-ihya-abdillah-4a6392386/)
+Muhammad Ihya Abdillah · [LinkedIn](https://www.linkedin.com/in/ihyaabdillah)
